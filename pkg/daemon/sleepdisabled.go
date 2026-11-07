@@ -6,14 +6,13 @@ package daemon
 #include <CoreFoundation/CoreFoundation.h>
 #include <IOKit/IOReturn.h>
 
-// These three are declared in Apple's IOKitUser sources (IOPMLibPrivate.h) but
+// These two are declared in Apple's IOKitUser sources (IOPMLibPrivate.h) but
 // are not part of the public SDK. They are exported by IOKit.framework at
 // runtime -- pmset(8) uses them to implement `pmset disablesleep`. Declaring
 // them here mirrors what Battery Toolkit does in its IOPMPrivate module
 // (BSD-3-Clause, https://github.com/mhaeuser/Battery-Toolkit).
 #define kIOPMSleepDisabledKey CFSTR("SleepDisabled")
 CFDictionaryRef IOPMCopySystemPowerSettings(void);
-IOReturn IOPMSetSystemPowerSetting(CFStringRef key, CFTypeRef value);
 
 // Returns 1 if sleep is disabled, 0 if it is not, -1 on failure.
 static int battGetSleepDisabled(void) {
@@ -32,12 +31,6 @@ static int battGetSleepDisabled(void) {
 	return result;
 }
 
-static IOReturn battSetSleepDisabled(int disabled) {
-	return IOPMSetSystemPowerSetting(
-		kIOPMSleepDisabledKey,
-		disabled ? kCFBooleanTrue : kCFBooleanFalse
-	);
-}
 */
 import "C"
 
@@ -104,16 +97,11 @@ func getSleepDisabledSetting() (bool, error) {
 	return result == 1, nil
 }
 
+// setSleepDisabledSetting never writes the setting in this fork: it belongs to
+// the admin (`pmset -a disablesleep`). Failing makes a hold refuse to start
+// instead of believing sleep is suppressed.
 func setSleepDisabledSetting(disabled bool) error {
-	var arg C.int
-	if disabled {
-		arg = 1
-	}
-	status := C.battSetSleepDisabled(arg)
-	if status != C.kIOReturnSuccess {
-		return fmt.Errorf("IOPMSetSystemPowerSetting(SleepDisabled=%t) failed: 0x%x", disabled, uint32(status))
-	}
-	return nil
+	return fmt.Errorf("writing SleepDisabled=%t is removed in this build", disabled)
 }
 
 // initSleepDisabledState configures and validates the pending-restore snapshot.
