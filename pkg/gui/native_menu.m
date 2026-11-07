@@ -201,6 +201,7 @@ void BattBuildMenu(BattMenuController *controller, NSString *version) {
     [root addItem:ActionItem(controller, @"Install Daemon...", @"i", BattItemInstall)];
     [root addItem:DisplayItem(controller, @"Loading...", BattItemState, NO)];
     [root addItem:DisplayItem(controller, @"Loading...", BattItemCurrentLimit, NO)];
+    [root addItem:DisplayItem(controller, @"Loading...", BattItemSleepDisabled, NO)];
     NSMenuItem *fullChargeOverride = DisplayItem(controller, @"Limit paused by macOS", BattItemFullChargeOverride, NO);
     fullChargeOverride.hidden = YES;
     [root addItem:fullChargeOverride];

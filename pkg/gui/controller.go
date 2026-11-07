@@ -35,11 +35,13 @@ type menuController struct {
 }
 
 func (c *menuController) onWillOpen() {
+	c.menu.setTitle(itemSleepDisabled, sleepDisabledTitle())
 	c.refreshOnOpen()
 	c.updateTelemetry()
 }
 
 func (c *menuController) onTimerTick() {
+	c.menu.setTitle(itemSleepDisabled, sleepDisabledTitle())
 	c.refreshDisableSchedules()
 	c.updateTelemetry()
 }

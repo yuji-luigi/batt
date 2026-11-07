@@ -15,6 +15,7 @@ typedef enum {
     BattItemInstall,
     BattItemState,
     BattItemCurrentLimit,
+    BattItemSleepDisabled,
     BattItemQuickLimits,
     BattItemLimit50,
     BattItemLimit60,

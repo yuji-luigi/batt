@@ -15,6 +15,30 @@ var (
 	battSymlinkLocation = "/usr/local/bin/batt"
 )
 
+// sleepDisabledTitle reads the admin's `pmset disablesleep` value for the menu.
+// It needs no daemon, so it still works when the daemon can't be reached.
+func sleepDisabledTitle() string {
+	output, err := exec.Command("/usr/bin/pmset", "-g").Output()
+	if err != nil {
+		logrus.WithError(err).Warn("Failed to read pmset settings")
+		return formatSleepDisabled("")
+	}
+	return formatSleepDisabled(string(output))
+}
+
+func formatSleepDisabled(pmsetOutput string) string {
+	for _, line := range strings.Split(pmsetOutput, "\n") {
+		fields := strings.Fields(line)
+		if len(fields) == 2 && fields[0] == "SleepDisabled" {
+			if fields[1] == "1" {
+				return "Sleep: disabled (SleepDisabled 1)"
+			}
+			return "Sleep: ENABLED, lid close sleeps (SleepDisabled 0)"
+		}
+	}
+	return "Sleep: unknown"
+}
+
 func isDaemonInstalled() bool {
 	plistPath := "/Library/LaunchDaemons/cc.chlc.batt.plist"
 	_, err := os.Stat(plistPath)

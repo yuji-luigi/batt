@@ -27,6 +27,7 @@ const (
 	itemState                        menuItem = C.BattItemState
 	itemFullChargeOverride           menuItem = C.BattItemFullChargeOverride
 	itemCurrentLimit                 menuItem = C.BattItemCurrentLimit
+	itemSleepDisabled                menuItem = C.BattItemSleepDisabled
 	itemQuickLimits                  menuItem = C.BattItemQuickLimits
 	itemLimit50                      menuItem = C.BattItemLimit50
 	itemLimit60                      menuItem = C.BattItemLimit60
